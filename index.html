@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Rolling Wrench AI Ultimate Command Center</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/icon-192.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-ultimate engine-cummins">
+  <div class="dashboard-app" id="dashboardApp">
+    <div class="texture-layer"></div>
+    <div class="engine-ghost" id="engineGhost"></div>
+    <div class="noise-layer"></div>
+
+    <div class="ui-layer">
+      <header class="command-header">
+        <button class="icon-btn" aria-label="Menu" onclick="toggleSideMenu()"><span id="icon-menu"></span></button>
+        <div class="brand-mark" aria-hidden="true">RW</div>
+        <div class="brand-copy">
+          <h1>ROLLING <span>WRENCH</span> AI</h1>
+          <p>DIESEL DIAGNOSTICS & REPAIR PLATFORM</p>
+        </div>
+        <button class="status-bell" onclick="showToast('3 active alerts: DPF pressure, EGR position, lost comm history')" aria-label="Alerts"><span id="icon-bell"></span><b>3</b></button>
+        <button class="icon-btn" onclick="showScreen('settings')" aria-label="Settings"><span id="icon-gear"></span></button>
+      </header>
+
+      <aside id="sideMenu" class="side-menu">
+        <button onclick="showScreen('home')">Home Command Center</button>
+        <button onclick="showScreen('truck')">Truck Profile</button>
+        <button onclick="showScreen('invoice')">Smart Quotes / Invoice</button>
+        <button onclick="showScreen('settings')">Settings / Themes</button>
+        <button onclick="toggleSideMenu()">Close Menu</button>
+      </aside>
+
+      <section class="active-strip">
+        <div><i></i><strong>ACTIVE TRUCK</strong></div>
+        <span id="stripEngine">CUMMINS X15</span>
+        <span>VIN: <b id="stripVin">1XP4D49X8KD123456</b></span>
+        <span class="connected">CONNECTED</span>
+      </section>
+
+      <main class="screen active" id="home">
+        <section class="hero-grid">
+          <article class="hero-card time-card">
+            <div class="card-label">TIME CLOCK</div>
+            <small class="live-dot">ON THE CLOCK</small>
+            <strong id="clockReadout">02:47:33</strong>
+            <span>Today’s Earnings</span>
+            <b id="earningsReadout">$642.75</b>
+            <button class="btn-outline" onclick="toggleClock()" id="clockBtn">CLOCK OUT</button>
+          </article>
+
+          <article class="hero-card truck-hero">
+            <div class="card-label">ACTIVE TRUCK</div>
+            <div class="truck-visual"><div class="truck-svg" id="truckSvg"></div></div>
+            <div class="truck-info">
+              <h2 id="heroTruck">2020 FREIGHTLINER CASCADIA 126</h2>
+              <p>VIN: <span id="heroVin">1XP4D49X8KD123456</span></p>
+              <p>Engine: <span id="heroEngine">CUMMINS X15</span></p>
+              <p>CPL: <span id="heroCpl">4342</span></p>
+              <p>Odometer: <span>453,218 mi</span></p>
+            </div>
+            <button class="btn-outline" onclick="showScreen('truck')">TRUCK PROFILE</button>
+          </article>
+
+          <article class="hero-card health-card">
+            <div class="card-label">SYSTEM STATUS</div>
+            <div class="health-ring"><strong>98<span>%</span></strong><em>HEALTH</em></div>
+            <small class="good">All Systems Normal</small>
+            <button class="btn-outline" onclick="showScreen('reports')">VIEW DETAILS</button>
+          </article>
+        </section>
+
+        <section class="master-search">
+          <span id="icon-search"></span>
+          <input id="masterSearchInput" placeholder="Search VIN, Part #, Symptoms, Fault Codes, Repairs..." />
+          <button onclick="runMasterSearch()"><span id="icon-scan"></span></button>
+        </section>
+
+        <section class="module-grid" id="moduleGrid"></section>
+
+        <section class="panel-grid">
+          <article class="data-panel">
+            <div class="panel-title"><span>TOP FAULTS TODAY</span><button>View All</button></div>
+            <div class="fault-row"><b>P2009</b><span>DPF Differential Pressure</span><em>4</em></div>
+            <div class="fault-row"><b>SPN 157</b><span>EGR Position Sensor</span><em>3</em></div>
+            <div class="fault-row"><b>SPN 111 FMI 5</b><span>Coolant Temperature High</span><em>2</em></div>
+            <div class="fault-row"><b>U0101</b><span>Lost Comm w/ ECM</span><em>1</em></div>
+          </article>
+
+          <article class="data-panel">
+            <div class="panel-title"><span>RECENT WORK ORDERS</span><button>View All</button></div>
+            <div class="wo-row"><b>WO-10045</b><span>DPF Cleaning</span><em>IN PROGRESS</em></div>
+            <div class="wo-row"><b>WO-10044</b><span>EGR Valve Replacement</span><em class="done">COMPLETE</em></div>
+            <div class="wo-row"><b>WO-10043</b><span>Coolant Temp Sensor</span><em class="done">COMPLETE</em></div>
+            <div class="wo-row"><b>WO-10042</b><span>Air Leak Inspection</span><em class="done">COMPLETE</em></div>
+          </article>
+
+          <article class="data-panel earnings-panel">
+            <div class="panel-title"><span>EARNINGS SUMMARY</span><button>This Week</button></div>
+            <strong>$3,842.50</strong>
+            <span>Total Earnings</span>
+            <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <button class="btn-outline" onclick="showScreen('reports')">VIEW REPORTS</button>
+          </article>
+        </section>
+
+        <section class="system-strip">
+          <div><span id="icon-gateway"></span><b>GATEWAY</b><em>CONNECTED</em><i></i></div>
+          <div><span id="icon-brain"></span><b>AI SYSTEM</b><em>ONLINE</em><i></i></div>
+          <div><span id="icon-cloud"></span><b>SUPABASE</b><em>SYNCED</em><i></i></div>
+          <div><span id="icon-bluetooth"></span><b>BLUETOOTH</b><em>CONNECTED</em><i></i></div>
+        </section>
+      </main>
+
+      <main class="screen" id="truck">
+        <h2 class="screen-title">Truck Profile</h2>
+        <div class="form-grid">
+          <label>VIN<input id="vinGlobal" value="1XP4D49X8KD123456"></label>
+          <label>Year<input id="yearGlobal" value="2020"></label>
+          <label>Make<input id="makeGlobal" value="Freightliner"></label>
+          <label>Model<input id="modelGlobal" value="Cascadia 126"></label>
+          <label>Engine<select id="engine" onchange="syncTruckVisuals()"><option>Cummins X15</option><option>Detroit DD15</option><option>PACCAR MX-13</option><option>CAT C15</option><option>International A26</option><option>Volvo D13</option></select></label>
+          <label>ESN<input id="esnGlobal" value="79845632"></label>
+          <label>CPL<input id="cplGlobal" value="4342"></label>
+          <label>Odometer<input id="odometerGlobal" value="453218"></label>
+        </div>
+        <div class="button-row"><button onclick="saveActiveTruck()">SAVE ACTIVE TRUCK</button><button onclick="decodeVinDemo()">DECODE VIN</button></div>
+        <pre class="output" id="truckOut">Truck profile ready.</pre>
+      </main>
+
+      <main class="screen" id="ai">
+        <h2 class="screen-title">AI Assistant</h2>
+        <section class="chat-box" id="chatBox"><div class="ai-msg">Ask Rolling Wrench AI a repair, diagnostic, part, or invoice question.</div></section>
+        <div class="chatbar"><input id="aiInput" placeholder="Ask AI anything..."><button onclick="askAI()">SEND</button></div>
+      </main>
+
+      <main class="screen" id="invoice">
+        <h2 class="screen-title">Smart Quotes / Invoice</h2>
+        <div class="form-grid">
+          <label>Customer<input id="custName" placeholder="Customer name"></label>
+          <label>Phone<input id="custPhone" placeholder="Phone"></label>
+          <label>Truck<input id="invoiceTruck" value="2020 Freightliner Cascadia 126"></label>
+          <label>VIN<input id="invoiceVin" value="1XP4D49X8KD123456"></label>
+          <label>Labor Hours<input id="laborHours" type="number" step="0.1" value="2.5"></label>
+          <label>Labor Rate<input id="laborRate" type="number" value="135"></label>
+          <label>Service Call<input id="serviceCall" type="number" value="250"></label>
+          <label>Parts Cost<input id="partsCost" type="number" value="0"></label>
+          <label>Tax %<input id="taxRate" type="number" value="0"></label>
+          <label>Card Fee %<input id="cardFee" type="number" value="0"></label>
+        </div>
+        <label class="full-label">Work / Parts Description<textarea id="laborDesc">Mobile diagnostic, fault scan, visual inspection, and repair recommendation.</textarea></label>
+        <div class="button-row"><button onclick="buildInvoice()">BUILD INVOICE</button><button onclick="copyOutput('quoteOut')">COPY</button></div>
+        <pre class="output" id="quoteOut">Invoice output will appear here.</pre>
+      </main>
+
+      <main class="screen" id="settings">
+        <h2 class="screen-title">Settings / Theme Engine</h2>
+        <section class="settings-card">
+          <h3>Theme Skin</h3>
+          <div class="theme-grid" id="themeGrid"></div>
+        </section>
+        <section class="settings-card">
+          <h3>Engine Ghost Background</h3>
+          <div class="theme-grid" id="engineGrid"></div>
+        </section>
+        <section class="settings-card">
+          <h3>Shop Defaults</h3>
+          <div class="form-grid">
+            <label>Shop Name<input id="shopName" value="Rolling Wrench Diesel LLC"></label>
+            <label>Phone<input id="shopPhone" value="260-502-6222"></label>
+            <label>Website<input id="shopWebsite" value="www.rollingwrenchdiesel.com"></label>
+            <label>Default Labor Rate<input id="defaultLaborRate" value="135"></label>
+          </div>
+          <button onclick="saveSettings()">SAVE SETTINGS</button>
+        </section>
+      </main>
+
+      <main class="screen" id="generic">
+        <h2 class="screen-title" id="genericTitle">Module</h2>
+        <section class="generic-card" id="genericContent"></section>
+      </main>
+
+      <nav class="bottom-nav">
+        <button class="active" onclick="showScreen('home')"><span id="nav-home"></span><b>HOME</b></button>
+        <button onclick="openModule('Fault Doctor','AI powered fault diagnostics, SPN/FMI trees, symptoms, derate logic, regen guidance, and repair plan.')"><span id="nav-doctor"></span><b>DOCTOR</b></button>
+        <button onclick="openModule('OEM Parts','Part lookup, cross reference, repair kits, supplier links, and VIN/ESN/CPL verification.')"><span id="nav-parts"></span><b>PARTS</b></button>
+        <button onclick="openModule('Repair HUD','Step-by-step procedures, torque specs, safety notes, repair memory, and job completion checklists.')"><span id="nav-repair"></span><b>REPAIR</b></button>
+        <button onclick="showScreen('settings')"><span id="nav-more"></span><b>MORE</b></button>
+      </nav>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

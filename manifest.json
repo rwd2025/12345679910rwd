@@ -1,0 +1,14 @@
+{
+  "name": "Rolling Wrench AI Ultimate Command Center",
+  "short_name": "RW AI",
+  "description": "Rolling Wrench AI diesel diagnostics and repair command center.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#F59E0B",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "assets/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml" },
+    { "src": "assets/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml" }
+  ]
+}

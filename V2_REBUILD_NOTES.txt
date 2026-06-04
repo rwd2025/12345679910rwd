@@ -1,0 +1,7 @@
+Rolling Wrench AI V2 direction:
+- Keep original dashboard layout
+- Rename OEM Parts -> Parts Lookup
+- Replace AI Assistant tile -> Schedule
+- Keep Time Clock, Active Truck, System Status
+- Keep Ask RWD AI as primary workflow
+- Bottom Nav: Home, Truck, Repair, Business, Schedule
